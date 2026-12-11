@@ -122,6 +122,9 @@ void SpatioTemporalVoxelLayer::onInitialize(void)
   // minimum residence time in a voxel before projecting as lethal obstacle
   declareParameter("persistence_delay", rclcpp::ParameterValue(5.0));
   node->get_parameter(name_ + ".persistence_delay", _persistence_delay);
+  // value written to the costmap for obstacles
+  declareParameter("obstacle_value", rclcpp::ParameterValue(nav2_costmap_2d::LETHAL_OBSTACLE));
+  node->get_parameter(name_ + ".obstacle_value", _obstacle_value);
   // whether to map or navigate
   declareParameter("mapping_mode", rclcpp::ParameterValue(false));
   node->get_parameter(name_ + ".mapping_mode", _mapping_mode);
@@ -727,7 +730,8 @@ void SpatioTemporalVoxelLayer::UpdateROSCostmap(
       {
         continue;
       }
-      costmap_[getIndex(map_x, map_y)] = nav2_costmap_2d::LETHAL_OBSTACLE;
+      // costmap_[getIndex(map_x, map_y)] = nav2_costmap_2d::LETHAL_OBSTACLE;
+      costmap_[getIndex(map_x, map_y)] = _obstacle_value;
       touch(it->first.x, it->first.y, min_x, min_y, max_x, max_y);
     }
   }
